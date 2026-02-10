@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dla Klaudii ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Quicksand',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(180deg,#fceaff,#e9f6ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* WIDER FLUFFY CLOUD */
+.cloud{
+    position:relative;
+    width:760px;
+    height:460px;
+    background:white;
+    border-radius:50%;
+    box-shadow:0 30px 60px rgba(0,0,0,0.12);
+    animation:float 6s ease-in-out infinite;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:80px 80px;
+}
+
+.cloud:before,
+.cloud:after,
+.cloud .b1,
+.cloud .b2{
+    content:'';
+    position:absolute;
+    background:white;
+    border-radius:50%;
+}
+
+.cloud:before{
+    width:300px;height:300px;
+    top:-140px;left:120px;
+}
+.cloud:after{
+    width:280px;height:280px;
+    top:-120px;right:120px;
+}
+.cloud .b1{
+    width:260px;height:260px;
+    bottom:-120px;left:160px;
+}
+.cloud .b2{
+    width:260px;height:260px;
+    bottom:-120px;right:160px;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-14px);}
+}
+
+.content{
+    position:relative;
+    z-index:2;
+    width:100%;
+}
+
+h1{
+    font-size:28px;
+    color:#444;
+    margin-bottom:50px;
+}
+
+.buttons{
+    position:relative;
+    height:120px;
+}
+
+/* BUTTONS */
+button{
+    position:absolute;
+    border:none;
+    border-radius:40px;
+    padding:15px 40px;
+    font-size:20px;
+    cursor:pointer;
+    transition:all .25s ease;
+}
+
+#yesBtn{
+    background:#ff7eb9;
+    color:white;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+#yesBtn:hover{
+    transform:translateX(-50%) scale(1.25);
+    box-shadow:0 15px 40px rgba(255,126,185,.4);
+}
+
+#noBtn{
+    position:fixed;
+    background:#e0e0e0;
+    color:#555;
+    font-size:14px;
+    padding:10px 25px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    transition: left .35s ease, top .35s ease, transform .2s ease;
+    z-index:10;
+}
+
+/* HEARTS */
+.heart{
+    position:absolute;
+    font-size:22px;
+    opacity:.5;
+    animation:rise 6s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes rise{
+    from{transform:translateY(0);opacity:0.6;}
+    to{transform:translateY(-900px);opacity:0;}
+}
+
+/* SUCCESS */
+.success{
+    position:fixed;
+    left:50%;
+    top:60%;
+    transform:translate(-50%,-50%);
+    font-size:36px;
+    color:#ff4d94;
+    animation:pop 1.2s ease forwards;
+}
+
+@keyframes pop{
+    0%{transform:translate(-50%,-50%) scale(0);opacity:0;}
+    60%{transform:translate(-50%,-50%) scale(1.2);opacity:1;}
+    100%{transform:translate(-50%,-50%) scale(1);opacity:1;}
+}
+</style>
+</head>
+<body>
+
+<div class="cloud">
+    <div class="b1"></div>
+    <div class="b2"></div>
+
+    <div class="content">
+        <h1>Czy będziesz moją Klaudynką Walentynką?</h1>
+        <div class="buttons">
+            <button id="yesBtn">Tak ❤️</button>
+        </div>
+    </div>
+</div>
+<button id="noBtn">Nie</button>
+
+<script>
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+
+/* Smooth intelligent escape */
+function moveNoButton(e) {
+    const rect = noBtn.getBoundingClientRect();
+
+    const btnCenterX = rect.left + rect.width / 2;
+    const btnCenterY = rect.top + rect.height / 2;
+
+    const dx = btnCenterX - e.clientX;
+    const dy = btnCenterY - e.clientY;
+
+    const distance = Math.sqrt(dx*dx + dy*dy);
+
+    // Only run if cursor is close
+    if (distance < 160) {
+        const escapeStrength = 220;
+
+        let newX = rect.left + (dx / distance) * escapeStrength;
+        let newY = rect.top + (dy / distance) * escapeStrength;
+
+        // Clamp to viewport (never outside)
+        newX = Math.max(20, Math.min(window.innerWidth - rect.width - 20, newX));
+        newY = Math.max(20, Math.min(window.innerHeight - rect.height - 20, newY));
+
+        noBtn.style.left = newX + 'px';
+        noBtn.style.top = newY + 'px';
+    }
+}
+
+document.addEventListener('mousemove', moveNoButton);
+
+/* Initial position */
+noBtn.style.left = (window.innerWidth * 0.7) + 'px';
+noBtn.style.top = (window.innerHeight * 0.65) + 'px';
+/* Success */
+yesBtn.addEventListener('click', () => {
+    const msg = document.createElement('div');
+    msg.className = 'success';
+    msg.innerText = 'Yaaay Klaudia! 💖';
+    document.body.appendChild(msg);
+});
+
+/* Hearts */
+function createHeart(){
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerText = '❤️';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.bottom = '-30px';
+    heart.style.animationDuration = (4 + Math.random()*3) + 's';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),7000);
+}
+setInterval(createHeart, 600);
+</script>
+
+</body>
+</html>
